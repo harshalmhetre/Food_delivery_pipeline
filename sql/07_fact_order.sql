@@ -24,7 +24,7 @@ WITH o AS (   -- join all messages of one order into one row
     GROUP BY order_id
 )
 SELECT o.order_id, r.restaurant_key, c.customer_key, o.amount,
-       CASE WHEN o.cancelled_at IS NULL
+       CASE WHEN o.delivered_at IS NOT NULL
             THEN o.amount * r.commission_rate / 100 ELSE 0 END,
        CASE WHEN o.cancelled_at IS NOT NULL THEN 'cancelled'
             WHEN o.delivered_at IS NOT NULL THEN 'delivered'
