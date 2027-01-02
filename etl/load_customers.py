@@ -6,7 +6,7 @@ load_dotenv()
 
 
 def connect(db):
-    return psycopg.connect(host="localhost", port=os.getenv("POSTGRES_PORT"),
+    return psycopg.connect(host=os.getenv("POSTGRES_HOST", "localhost"), port=os.getenv("POSTGRES_PORT"),
                            user=os.getenv("POSTGRES_USER"),
                            password=os.getenv("POSTGRES_PASSWORD"), dbname=db)
 
