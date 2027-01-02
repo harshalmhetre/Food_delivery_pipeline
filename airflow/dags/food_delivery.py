@@ -1,7 +1,7 @@
 from airflow.sdk import DAG
 from airflow.providers.standard.operators.bash import BashOperator
 
-with DAG("food_delivery", schedule=None, max_active_runs=1):
+with DAG("food_delivery", schedule="*/15 * * * *", max_active_runs=1, default_args={"retries": 2}):
 
     restaurants = BashOperator(
         task_id="load_restaurants",

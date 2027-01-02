@@ -40,7 +40,7 @@ def save(df, name):
             .format("parquet")
             .option("path", "data/lake/" + name)
             .option("checkpointLocation", "data/lake/checkpoints/" + name)
-            .trigger(availableNow=True)  # process what is there, then stop
+            .trigger(processingTime="30 seconds")
             .start())
 
 
